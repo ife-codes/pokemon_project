@@ -12,7 +12,7 @@ pokemon_character = input("What pokemon character do you want to get information
 # create dynamic url
 req = requests.get(f"https://pokeapi.co/api/v2/pokemon/{pokemon_character}")
 
-def abilities():
+def abilities(character, pokemon_character):
     # Print the abilities of the character in a presentable way
     print(f"{pokemon_character.capitalize()}'s Abilities")
     print("-" * 30)
@@ -30,7 +30,7 @@ def abilities():
                 else:
                     print(f"{key}: {value}")
                     
-def stats():
+def stats(character, pokemon_character):
     # Print the character's stats
     print(f"{pokemon_character}'s stats:")
     print("-" * 30)
@@ -52,10 +52,10 @@ if req.status_code == 200:
     character = req.json()    
     
     # Print abilities
-    abilities()
+    abilities(charcater)
     
     # Print stats
-    stats()
+    stats(pokemon_character)
     
 elif req.status_code == 404:
     print("That Pokémon does not exist.")  
